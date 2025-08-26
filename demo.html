@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React UI Kit 演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .component-demo {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            background: white;
+        }
+        .component-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        .button-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .button-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+        .button-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .button-secondary {
+            background-color: #4b5563;
+            color: white;
+        }
+        .button-secondary:hover {
+            background-color: #374151;
+        }
+        .button-outline {
+            background-color: transparent;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        .button-outline:hover {
+            background-color: #f9fafb;
+        }
+        .button-ghost {
+            background-color: transparent;
+            color: #374151;
+        }
+        .button-ghost:hover {
+            background-color: #f3f4f6;
+        }
+        .button-danger {
+            background-color: #dc2626;
+            color: white;
+        }
+        .button-danger:hover {
+            background-color: #b91c1c;
+        }
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .badge-default {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .badge-primary {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        .badge-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .badge-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .badge-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+        .input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        .input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .input-error {
+            border-color: #dc2626;
+        }
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        .input-error-text {
+            font-size: 0.75rem;
+            color: #dc2626;
+            margin-top: 0.25rem;
+        }
+        .input-helper-text {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        .alert {
+            border: 1px solid;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .alert-info {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e40af;
+        }
+        .alert-success {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+        .alert-warning {
+            background-color: #fffbeb;
+            border-color: #fed7aa;
+            color: #92400e;
+        }
+        .alert-error {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+        .spinner {
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .tabs {
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+        .tab {
+            padding: 0.5rem 1rem;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+        .tab:hover {
+            color: #374151;
+        }
+        .tab-content {
+            padding: 1rem 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- 头部 -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                React UI Kit
+            </h1>
+            <p class="text-xl text-gray-600">
+                一个现代化的React通用UI组件库
+            </p>
+        </div>
+
+        <!-- 按钮组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">按钮组件</h2>
+            
+            <h3 class="text-lg font-medium mb-4">按钮变体</h3>
+            <div class="button-demo">
+                <button class="button button-primary">主要按钮</button>
+                <button class="button button-secondary">次要按钮</button>
+                <button class="button button-outline">轮廓按钮</button>
+                <button class="button button-ghost">幽灵按钮</button>
+                <button class="button button-danger">危险按钮</button>
+            </div>
+
+            <h3 class="text-lg font-medium mb-4">按钮尺寸</h3>
+            <div class="button-demo">
+                <button class="button button-primary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">小按钮</button>
+                <button class="button button-primary">中按钮</button>
+                <button class="button button-primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;">大按钮</button>
+            </div>
+
+            <h3 class="text-lg font-medium mb-4">按钮状态</h3>
+            <div class="button-demo">
+                <button class="button button-primary" disabled>禁用按钮</button>
+                <button class="button button-primary" style="opacity: 0.7;">加载中...</button>
+            </div>
+        </div>
+
+        <!-- 徽章组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">徽章组件</h2>
+            
+            <h3 class="text-lg font-medium mb-4">徽章变体</h3>
+            <div class="flex flex-wrap gap-4">
+                <span class="badge badge-default">默认</span>
+                <span class="badge badge-primary">主要</span>
+                <span class="badge badge-success">成功</span>
+                <span class="badge badge-warning">警告</span>
+                <span class="badge badge-danger">危险</span>
+            </div>
+
+            <h3 class="text-lg font-medium mb-4 mt-6">徽章尺寸</h3>
+            <div class="flex flex-wrap gap-4">
+                <span class="badge badge-primary" style="padding: 0.125rem 0.5rem; font-size: 0.625rem;">小徽章</span>
+                <span class="badge badge-primary">中徽章</span>
+                <span class="badge badge-primary" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;">大徽章</span>
+            </div>
+        </div>
+
+        <!-- 卡片组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">卡片组件</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-medium">基础卡片</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="text-gray-600">这是一个基础卡片组件的内容。</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="button button-primary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">操作</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-medium">信息卡片</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="text-gray-600">包含重要信息的卡片。</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="button button-outline" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">了解更多</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-medium">操作卡片</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="text-gray-600">提供各种操作选项的卡片。</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="flex gap-2">
+                            <button class="button button-primary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">确认</button>
+                            <button class="button button-ghost" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 输入框组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">输入框组件</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="input-label">用户名</label>
+                    <input type="text" class="input" placeholder="请输入用户名">
+                </div>
+                
+                <div>
+                    <label class="input-label">邮箱</label>
+                    <input type="email" class="input input-error" placeholder="请输入邮箱地址">
+                    <div class="input-error-text">请输入有效的邮箱地址</div>
+                </div>
+                
+                <div>
+                    <label class="input-label">密码</label>
+                    <input type="password" class="input" placeholder="请输入密码">
+                    <div class="input-helper-text">密码至少包含8个字符</div>
+                </div>
+                
+                <div>
+                    <label class="input-label">搜索</label>
+                    <input type="text" class="input" placeholder="搜索..." style="padding-left: 2.5rem;">
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">提示组件</h2>
+            
+            <div class="space-y-4">
+                <div class="alert alert-info">
+                    <strong>信息提示：</strong>这是一个信息提示，用于显示一般信息。
+                </div>
+                <div class="alert alert-success">
+                    <strong>成功提示：</strong>操作已成功完成！
+                </div>
+                <div class="alert alert-warning">
+                    <strong>警告提示：</strong>请注意，这是一个警告信息。
+                </div>
+                <div class="alert alert-error">
+                    <strong>错误提示：</strong>发生了一个错误，请检查后重试。
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他组件演示 -->
+        <div class="component-demo">
+            <h2 class="component-title">其他组件</h2>
+            
+            <div class="space-y-6">
+                <!-- 加载动画 -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">加载动画</h3>
+                    <div class="flex gap-4">
+                        <div class="spinner" style="width: 1rem; height: 1rem;"></div>
+                        <div class="spinner"></div>
+                        <div class="spinner" style="width: 2rem; height: 2rem;"></div>
+                    </div>
+                </div>
+
+                <!-- 标签页 -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">标签页组件</h3>
+                    <div class="tabs">
+                        <div class="tab active">概览</div>
+                        <div class="tab">特性</div>
+                        <div class="tab">文档</div>
+                    </div>
+                    <div class="tab-content">
+                        <p>这是概览标签页的内容。你可以在这里放置任何内容。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特性介绍 -->
+        <div class="component-demo">
+            <h2 class="component-title">特性介绍</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">现代化设计</h3>
+                    <p class="text-gray-600 text-sm">基于最新的设计趋势和最佳实践</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🧩</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">组件化架构</h3>
+                    <p class="text-gray-600 text-sm">模块化设计，易于维护和扩展</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">响应式设计</h3>
+                    <p class="text-gray-600 text-sm">支持各种屏幕尺寸和设备</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">♿</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">无障碍支持</h3>
+                    <p class="text-gray-600 text-sm">遵循WCAG标准，提供良好的可访问性</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="component-demo">
+            <h2 class="component-title">使用说明</h2>
+            
+            <div class="space-y-4">
+                <h3 class="text-lg font-medium">安装</h3>
+                <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto"><code>npm install react-ui-kit
+# 或
+yarn add react-ui-kit
+# 或
+pnpm add react-ui-kit</code></pre>
+                
+                <h3 class="text-lg font-medium">使用</h3>
+                <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto"><code>import { Button, Card, Input } from 'react-ui-kit'
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Card&gt;
+        &lt;Card.Header&gt;
+          &lt;h2&gt;欢迎使用 React UI Kit&lt;/h2&gt;
+        &lt;/Card.Header&gt;
+        &lt;Card.Content&gt;
+          &lt;Input label="用户名" placeholder="请输入用户名" /&gt;
+          &lt;Button variant="primary"&gt;提交&lt;/Button&gt;
+        &lt;/Card.Content&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的标签页切换功能
+        document.querySelectorAll('.tab').forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                // 移除所有活动状态
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // 添加当前活动状态
+                tab.classList.add('active');
+                
+                // 这里可以添加内容切换逻辑
+                const tabContent = document.querySelector('.tab-content');
+                const contents = [
+                    '这是概览标签页的内容。你可以在这里放置任何内容。',
+                    '这是特性标签页的内容。展示各种功能特性。',
+                    '这是文档标签页的内容。提供详细的使用说明。'
+                ];
+                tabContent.innerHTML = `<p>${contents[index]}</p>`;
+            });
+        });
+    </script>
+</body>
+</html> 

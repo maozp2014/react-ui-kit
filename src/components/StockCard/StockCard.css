@@ -1,0 +1,128 @@
+.stock-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-background-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-m);
+  margin-bottom: var(--spacing-s);
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-card);
+}
+
+.stock-card--clickable {
+  cursor: pointer;
+}
+
+.stock-card--clickable:hover {
+  background-color: var(--color-background-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stock-card__left {
+  flex: 1;
+  min-width: 0;
+}
+
+.stock-card__symbol {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stock-card__name {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stock-card__sector {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  background-color: var(--color-background-secondary);
+  padding: 2px var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  display: inline-block;
+}
+
+.stock-card__right {
+  text-align: right;
+  margin-left: var(--spacing-m);
+}
+
+.stock-card__price {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stock-card__change {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stock-card__change.positive {
+  color: var(--color-positive);
+}
+
+.stock-card__change.negative {
+  color: var(--color-negative);
+}
+
+.stock-card__change.neutral {
+  color: var(--color-text-secondary);
+}
+
+.stock-card__volume,
+.stock-card__market-cap {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .stock-card {
+    padding: var(--spacing-s);
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .stock-card__right {
+    margin-left: var(--spacing-s);
+  }
+  
+  .stock-card__symbol {
+    font-size: var(--font-size-caption);
+  }
+  
+  .stock-card__price {
+    font-size: var(--font-size-caption);
+  }
+  
+  .stock-card__change {
+    font-size: var(--font-size-small);
+  }
+}
+
+@media (max-width: 480px) {
+  .stock-card {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  
+  .stock-card__right {
+    margin-left: 0;
+    margin-top: var(--spacing-s);
+    text-align: left;
+    width: 100%;
+  }
+} 

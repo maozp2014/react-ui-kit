@@ -1,0 +1,62 @@
+.language-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xs);
+}
+
+.language-toggle__button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: none;
+  border: none;
+  padding: var(--spacing-xs) var(--spacing-s);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.language-toggle__button:hover {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+}
+
+.language-toggle__button--active {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.language-toggle__button--active:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.language-toggle__icon {
+  font-size: var(--font-size-body);
+  line-height: 1;
+}
+
+.language-toggle__label {
+  white-space: nowrap;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .language-toggle {
+    padding: var(--spacing-xs);
+  }
+  
+  .language-toggle__button {
+    padding: var(--spacing-xs);
+  }
+  
+  .language-toggle__label {
+    display: none;
+  }
+} 

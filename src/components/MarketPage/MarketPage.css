@@ -1,0 +1,138 @@
+.market-page {
+  min-height: 100vh;
+  background-color: var(--color-background-primary);
+}
+
+.market-page__header {
+  background-color: var(--color-background-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-m) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="dark"] .market-page__header {
+  background-color: rgba(15, 15, 35, 0.95);
+}
+
+.market-page__header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.market-page__title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+.market-page__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+.market-page__main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-l) var(--spacing-m);
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.market-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-l);
+}
+
+.market-page__sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.market-page__stocks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.market-page__trade-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-m);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .market-page__main {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-l);
+  }
+  
+  .market-page__sidebar {
+    position: static;
+    order: -1;
+  }
+  
+  .market-page__trade-ideas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .market-page__header {
+    padding: var(--spacing-s) 0;
+  }
+  
+  .market-page__header-content {
+    padding: 0 var(--spacing-s);
+    flex-direction: column;
+    gap: var(--spacing-s);
+    align-items: flex-start;
+  }
+  
+  .market-page__title {
+    font-size: var(--font-size-h2);
+  }
+  
+  .market-page__main {
+    padding: var(--spacing-m) var(--spacing-s);
+    gap: var(--spacing-m);
+  }
+  
+  .market-page__content {
+    gap: var(--spacing-m);
+  }
+  
+  .market-page__controls {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .market-page__header-content {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .market-page__main {
+    padding: var(--spacing-s) var(--spacing-xs);
+  }
+  
+  .market-page__trade-ideas-grid {
+    gap: var(--spacing-s);
+  }
+} 

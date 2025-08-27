@@ -1,0 +1,119 @@
+.market-index-ticker {
+  width: 100%;
+}
+
+.market-index-ticker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-s);
+}
+
+.market-index-ticker__item {
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-m);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.market-index-ticker__item--clickable {
+  cursor: pointer;
+}
+
+.market-index-ticker__item--clickable:hover {
+  background-color: var(--color-background-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.market-index-ticker__item--updating {
+  animation: fadeIn var(--transition-fast) ease-in;
+}
+
+.market-index-ticker__name {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.market-index-ticker__value {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.market-index-ticker__change {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.market-index-ticker__change-percent {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.market-index-ticker__change.positive,
+.market-index-ticker__change-percent.positive {
+  color: var(--color-positive);
+}
+
+.market-index-ticker__change.negative,
+.market-index-ticker__change-percent.negative {
+  color: var(--color-negative);
+}
+
+.market-index-ticker__change.neutral,
+.market-index-ticker__change-percent.neutral {
+  color: var(--color-text-secondary);
+}
+
+.market-index-ticker__status {
+  text-align: center;
+  margin-top: var(--spacing-s);
+}
+
+.market-index-ticker__update-indicator {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-xs) var(--spacing-s);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius-sm);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .market-index-ticker__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-s);
+  }
+}
+
+@media (max-width: 768px) {
+  .market-index-ticker__grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-s);
+  }
+  
+  .market-index-ticker__item {
+    padding: var(--spacing-s);
+  }
+  
+  .market-index-ticker__value {
+    font-size: var(--font-size-caption);
+  }
+  
+  .market-index-ticker__change,
+  .market-index-ticker__change-percent {
+    font-size: var(--font-size-small);
+  }
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+} 

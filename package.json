@@ -59,6 +59,7 @@
     "vitest": "^1.1.0"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.1.12",
     "clsx": "^2.0.0",
     "tailwind-merge": "^2.2.0"
   }

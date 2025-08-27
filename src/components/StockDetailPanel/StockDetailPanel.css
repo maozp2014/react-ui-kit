@@ -1,0 +1,263 @@
+.stock-detail-panel {
+  background-color: var(--color-background-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  box-shadow: var(--shadow-card);
+  max-width: 500px;
+}
+
+.stock-detail-panel__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+  padding-bottom: var(--spacing-m);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stock-detail-panel__company-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+}
+
+.stock-detail-panel__logo {
+  flex-shrink: 0;
+}
+
+.stock-detail-panel__logo-placeholder {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-accent);
+  color: white;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+.stock-detail-panel__company-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.stock-detail-panel__symbol {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  line-height: 1.2;
+}
+
+.stock-detail-panel__name {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  line-height: 1.3;
+}
+
+.stock-detail-panel__sector {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.stock-detail-panel__price-info {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stock-detail-panel__price {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.1;
+}
+
+.stock-detail-panel__price--updating {
+  animation: priceUpdate 0.5s ease-in-out;
+}
+
+.stock-detail-panel__change {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stock-detail-panel__change.positive {
+  color: var(--color-positive);
+}
+
+.stock-detail-panel__change.negative {
+  color: var(--color-negative);
+}
+
+.stock-detail-panel__change.neutral {
+  color: var(--color-text-secondary);
+}
+
+.stock-detail-panel__market-status {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.stock-detail-panel__last-update {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.stock-detail-panel__analyst-note {
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-s);
+}
+
+.stock-detail-panel__note-content {
+  flex: 1;
+}
+
+.stock-detail-panel__note-content p {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.stock-detail-panel__note-toggle {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.stock-detail-panel__note-toggle:hover {
+  background-color: var(--color-background-primary);
+}
+
+.stock-detail-panel__stats {
+  margin-bottom: var(--spacing-l);
+}
+
+.stock-detail-panel__stats-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-m) 0;
+}
+
+.stock-detail-panel__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-m);
+}
+
+.stock-detail-panel__stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.stock-detail-panel__stat-label {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.stock-detail-panel__stat-value {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.stock-detail-panel__description {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-m);
+}
+
+.stock-detail-panel__description-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-s) 0;
+}
+
+.stock-detail-panel__description-text {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 价格更新动画 */
+@keyframes priceUpdate {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .stock-detail-panel {
+    padding: var(--spacing-m);
+    max-width: 100%;
+  }
+  
+  .stock-detail-panel__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-s);
+  }
+  
+  .stock-detail-panel__price-info {
+    text-align: left;
+    width: 100%;
+  }
+  
+  .stock-detail-panel__price {
+    font-size: var(--font-size-h2);
+  }
+  
+  .stock-detail-panel__stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-s);
+  }
+  
+  .stock-detail-panel__symbol {
+    font-size: var(--font-size-h3);
+  }
+  
+  .stock-detail-panel__name {
+    font-size: var(--font-size-body);
+  }
+}
+
+@media (max-width: 480px) {
+  .stock-detail-panel__company-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-s);
+  }
+  
+  .stock-detail-panel__logo-placeholder {
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-body);
+  }
+} 

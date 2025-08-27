@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradingView 页面演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #131722;
+        }
+        
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2962ff, #82b1ff);
+            color: white;
+            border-radius: 12px;
+        }
+        
+        .demo-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .demo-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .demo-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 0;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .main-content {
+            padding: 24px;
+            background-color: #ffffff;
+        }
+        
+        .us-stocks-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .flag-icon {
+            font-size: 24px;
+        }
+        
+        .us-stocks-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #131722;
+            margin: 0;
+        }
+        
+        .arrow-icon {
+            width: 24px;
+            height: 24px;
+            color: #787b86;
+            cursor: pointer;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .tab-button {
+            padding: 16px 24px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #787b86;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-button:hover {
+            color: #131722;
+            background-color: #f8f9fa;
+        }
+        
+        .tab-button.active {
+            color: #2962ff;
+            border-bottom-color: #2962ff;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #131722;
+            margin: 0;
+        }
+        
+        .stocks-scroll {
+            overflow-x: auto;
+            margin: 0 -24px;
+            padding: 0 24px;
+        }
+        
+        .stocks-content {
+            display: flex;
+            gap: 16px;
+            min-width: max-content;
+            padding-bottom: 16px;
+        }
+        
+        .stock-card {
+            min-width: 200px;
+            padding: 16px;
+            background-color: #ffffff;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .stock-card:hover {
+            border-color: #2962ff;
+            box-shadow: 0 4px 12px rgba(41, 98, 255, 0.1);
+        }
+        
+        .stock-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2962ff, #82b1ff);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .stock-info {
+            margin-bottom: 12px;
+        }
+        
+        .stock-symbol {
+            font-size: 16px;
+            font-weight: 600;
+            color: #131722;
+            margin-bottom: 4px;
+        }
+        
+        .stock-name {
+            font-size: 12px;
+            color: #787b86;
+            line-height: 1.4;
+        }
+        
+        .stock-price {
+            text-align: right;
+        }
+        
+        .price-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #131722;
+            margin-bottom: 4px;
+        }
+        
+        .price-change {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .price-change.positive {
+            color: #089981;
+        }
+        
+        .price-change.negative {
+            color: #f23645;
+        }
+        
+        .trade-ideas-scroll {
+            overflow-x: auto;
+            margin: 0 -24px;
+            padding: 0 24px;
+        }
+        
+        .trade-ideas-content {
+            display: flex;
+            gap: 20px;
+            min-width: max-content;
+            padding-bottom: 16px;
+        }
+        
+        .trade-idea-card {
+            min-width: 320px;
+            background-color: #ffffff;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .trade-idea-card:hover {
+            border-color: #2962ff;
+            box-shadow: 0 4px 12px rgba(41, 98, 255, 0.1);
+        }
+        
+        .trade-idea-thumbnail {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .trade-idea-content {
+            padding: 16px;
+        }
+        
+        .trade-idea-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #131722;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+        }
+        
+        .trade-idea-summary {
+            font-size: 14px;
+            color: #787b86;
+            line-height: 1.5;
+            margin: 0 0 16px 0;
+        }
+        
+        .trade-idea-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 12px;
+        }
+        
+        .trade-idea-author {
+            color: #2962ff;
+            font-weight: 500;
+        }
+        
+        .trade-idea-time {
+            color: #787b86;
+        }
+        
+        .trade-idea-engagement {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .engagement-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #787b86;
+            font-size: 12px;
+        }
+        
+        .scroll-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #f8f9fa;
+            border: 1px solid #e1e5e9;
+            border-radius: 50%;
+            color: #787b86;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .scroll-arrow:hover {
+            background-color: #e1e5e9;
+            color: #131722;
+        }
+        
+        .right-sidebar {
+            width: 320px;
+            background-color: #ffffff;
+            border-left: 1px solid #e1e5e9;
+        }
+        
+        .watchlist-section {
+            padding: 20px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .watchlist-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .watchlist-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #131722;
+            margin: 0;
+        }
+        
+        .watchlist-table {
+            overflow-x: auto;
+        }
+        
+        .watchlist-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .watchlist-table th {
+            text-align: left;
+            padding: 8px 4px;
+            font-weight: 500;
+            color: #787b86;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .watchlist-table td {
+            padding: 8px 4px;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .category-header {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #787b86;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-header td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .stock-detail-panel {
+            padding: 20px;
+        }
+        
+        .stock-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .stock-logo-large {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2962ff, #82b1ff);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .stock-info-large {
+            flex: 1;
+        }
+        
+        .stock-symbol-large {
+            font-size: 18px;
+            font-weight: 700;
+            color: #131722;
+            margin-bottom: 2px;
+        }
+        
+        .stock-name-large {
+            font-size: 14px;
+            color: #787b86;
+        }
+        
+        .current-price-large {
+            font-size: 24px;
+            font-weight: 700;
+            color: #131722;
+            margin-bottom: 8px;
+        }
+        
+        .price-change-large {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .change-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .change-value.positive {
+            color: #089981;
+        }
+        
+        .change-value.negative {
+            color: #f23645;
+        }
+        
+        .analyst-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background-color: #f0f4ff;
+            border-radius: 8px;
+            border-left: 4px solid #2962ff;
+        }
+        
+        .note-header {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #131722;
+        }
+        
+        .note-icon {
+            width: 16px;
+            height: 16px;
+            color: #2962ff;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .stats-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #787b86;
+        }
+        
+        .stat-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #131722;
+        }
+        
+        @media (max-width: 1200px) {
+            .demo-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .right-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #e1e5e9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🎯 TradingView 页面演示</h1>
+            <p>这是一个完全模拟TradingView布局和功能的React页面组件</p>
+        </div>
+        
+        <div class="demo-content">
+            <div class="main-content">
+                <!-- US Stocks 标题 -->
+                <div class="us-stocks-title">
+                    <span class="flag-icon">🇺🇸</span>
+                    <h1>US stocks</h1>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                    </svg>
+                </div>
+                
+                <!-- 二级导航标签 -->
+                <div class="tabs">
+                    <button class="tab-button">Market summary</button>
+                    <button class="tab-button active">US stocks</button>
+                    <button class="tab-button">Crypto</button>
+                    <button class="tab-button">Futures</button>
+                    <button class="tab-button">Forex</button>
+                    <button class="tab-button">Economy</button>
+                    <button class="tab-button">Brokers</button>
+                </div>
+                
+                <!-- 社区趋势 -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Community trends</h2>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="stocks-scroll">
+                        <div class="stocks-content">
+                            <div class="stock-card">
+                                <div class="stock-logo">A</div>
+                                <div class="stock-info">
+                                    <div class="stock-symbol">AAPL</div>
+                                    <div class="stock-name">Apple Inc.</div>
+                                </div>
+                                <div class="stock-price">
+                                    <div class="price-value">229.31 USD</div>
+                                    <div class="price-change positive">+0.95%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stock-card">
+                                <div class="stock-logo">A</div>
+                                <div class="stock-info">
+                                    <div class="stock-symbol">AMD</div>
+                                    <div class="stock-name">Advanced Micro Devices</div>
+                                </div>
+                                <div class="stock-price">
+                                    <div class="price-value">166.62 USD</div>
+                                    <div class="price-change positive">+2.00%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stock-card">
+                                <div class="stock-logo">A</div>
+                                <div class="stock-info">
+                                    <div class="stock-symbol">AMZN</div>
+                                    <div class="stock-name">Amazon.com</div>
+                                </div>
+                                <div class="stock-price">
+                                    <div class="price-value">228.71 USD</div>
+                                    <div class="price-change positive">+0.34%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stock-card">
+                                <div class="stock-logo">C</div>
+                                <div class="stock-info">
+                                    <div class="stock-symbol">COIN</div>
+                                    <div class="stock-name">Coinbase Global</div>
+                                </div>
+                                <div class="stock-price">
+                                    <div class="price-value">308.48 USD</div>
+                                    <div class="price-change positive">+0.81%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stock-card">
+                                <div class="stock-logo">G</div>
+                                <div class="stock-info">
+                                    <div class="stock-symbol">GOOG</div>
+                                    <div class="stock-name">Alphabet Inc (Google)</div>
+                                </div>
+                                <div class="stock-price">
+                                    <div class="price-value">207.95 USD</div>
+                                    <div class="price-change negative">-0.58%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="scroll-arrow">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 交易观点 -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Trade ideas</h2>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="trade-ideas-scroll">
+                        <div class="trade-ideas-content">
+                            <div class="trade-idea-card">
+                                <div class="trade-idea-thumbnail">TSLA</div>
+                                <div class="trade-idea-content">
+                                    <h3 class="trade-idea-title">TSLA Catalysts Ranking: September 2025 update and Path Forward</h3>
+                                    <p class="trade-idea-summary">Here's an updated/revised outlook for TSLA including all the primary catalyst ranking and analyst ratings and...</p>
+                                    <div class="trade-idea-meta">
+                                        <span class="trade-idea-author">by ProjectSyndicate</span>
+                                        <span class="trade-idea-time">19 hours ago</span>
+                                    </div>
+                                    <div class="trade-idea-engagement">
+                                        <div class="engagement-item">💬 25</div>
+                                        <div class="engagement-item">🚀 191</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="trade-idea-card">
+                                <div class="trade-idea-thumbnail">BNC</div>
+                                <div class="trade-idea-content">
+                                    <h3 class="trade-idea-title">BNC - The Trio Intersection Ahead!</h3>
+                                    <p class="trade-idea-summary">The chart is lining up something interesting: a trio intersection of cycle timing, trendline support, and horizontal demand...</p>
+                                    <div class="trade-idea-meta">
+                                        <span class="trade-idea-author">by TheSignalyst</span>
+                                        <span class="trade-idea-time">16 hours ago</span>
+                                    </div>
+                                    <div class="trade-idea-engagement">
+                                        <div class="engagement-item">💬 16</div>
+                                        <div class="engagement-item">🚀 14</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="trade-idea-card">
+                                <div class="trade-idea-thumbnail">ADBE</div>
+                                <div class="trade-idea-content">
+                                    <h3 class="trade-idea-title">Adobe - This triangle breaks now!</h3>
+                                    <p class="trade-idea-summary">Adobe (NASDAQ:ADBE) just repeats patterns: Analysis summary: Back in 2012 we witnessed a major triangle breakout...</p>
+                                    <div class="trade-idea-meta">
+                                        <span class="trade-idea-author">by SwingTraderPhilTV</span>
+                                        <span class="trade-idea-time">Aug 26</span>
+                                    </div>
+                                    <div class="trade-idea-engagement">
+                                        <div class="engagement-item">💬 12</div>
+                                        <div class="engagement-item">🚀 41</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scroll-arrow">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-sidebar">
+                <!-- 自选股表格 -->
+                <div class="watchlist-section">
+                    <div class="watchlist-header">
+                        <h3>Watchlist</h3>
+                    </div>
+                    
+                    <div class="watchlist-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Last</th>
+                                    <th>Chg</th>
+                                    <th>Chg%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="category-header">
+                                    <td colspan="4">INDICES</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">SPX</td>
+                                    <td class="value">6,465.95</td>
+                                    <td class="change positive">+26.64</td>
+                                    <td class="change-percent positive">+0.41%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">NDQ</td>
+                                    <td class="value">23,525.29</td>
+                                    <td class="change positive">+99.69</td>
+                                    <td class="change-percent positive">+0.43%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">DJI</td>
+                                    <td class="value">45,418.07</td>
+                                    <td class="change positive">+135.60</td>
+                                    <td class="change-percent positive">+0.30%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">VIX</td>
+                                    <td class="value">14.62</td>
+                                    <td class="change negative">-0.17</td>
+                                    <td class="change-percent negative">-1.15%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">DXY</td>
+                                    <td class="value">98.335</td>
+                                    <td class="change positive">+0.123</td>
+                                    <td class="change-percent positive">+0.13%</td>
+                                </tr>
+                                
+                                <tr class="category-header">
+                                    <td colspan="4">STOCKS</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">AAPL</td>
+                                    <td class="value">229.31</td>
+                                    <td class="change positive">+2.15</td>
+                                    <td class="change-percent positive">+0.95%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">TSLA</td>
+                                    <td class="value">351.67</td>
+                                    <td class="change positive">+5.07</td>
+                                    <td class="change-percent positive">+1.46%</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">NFLX</td>
+                                    <td class="value">1,226.09</td>
+                                    <td class="change positive">+8.02</td>
+                                    <td class="change-percent positive">+0.66%</td>
+                                </tr>
+                                
+                                <tr class="category-header">
+                                    <td colspan="4">FUTURES</td>
+                                </tr>
+                                <tr>
+                                    <td class="symbol">USOIL</td>
+                                    <td class="value">63.31</td>
+                                    <td class="change positive">+0.01</td>
+                                    <td class="change-percent positive">+0.02%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 股票详情面板 -->
+                <div class="stock-detail-panel">
+                    <div class="stock-detail-header">
+                        <div class="stock-logo-large">A</div>
+                        <div class="stock-info-large">
+                            <div class="stock-symbol-large">AAPL</div>
+                            <div class="stock-name-large">Apple Inc.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="current-price-large">229.31 USD</div>
+                    <div class="price-change-large">
+                        <span class="change-value positive">+2.15</span>
+                        <span class="change-value positive">+0.95%</span>
+                    </div>
+                    
+                    <div class="analyst-note">
+                        <div class="note-icon">📊</div>
+                        <div class="note-header">Analysts remain optimistic about Apple (AAPL), with average price targets around $237.98 and some estimates as high as $275, despite reduced holdings by Fullcircle Wealth.</div>
+                    </div>
+                    
+                    <div class="stats-section">
+                        <div class="stat-item">
+                            <span class="stat-label">Next earnings report</span>
+                            <span class="stat-value">In 57 days</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Volume</span>
+                            <span class="stat-value">54.58 M</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Volume (30D)</span>
+                            <span class="stat-value">56.68 M</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Market capitalization</span>
+                            <span class="stat-value">3.40T</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
